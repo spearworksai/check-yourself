@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check Yourself: free people-search opt-out list</title>
+<meta name="description" content="See which people-search sites publish your name, address and phone, then opt out of all of them. Eleven links clear nearly eighty sites. Free, no email, nothing sent anywhere.">
+<!-- No external requests of any kind: no fonts, no scripts, no analytics. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<style>
+  :root {
+    --primary: #1b4fd8;
+    --fg: #0f172a;
+    --bg: #f8fafc;
+    --muted: #55657a;
+    --amber: #f59e0b;
+    --line: rgba(15, 23, 42, 0.12);
+    --line-strong: rgba(15, 23, 42, 0.2);
+    --tint: rgba(15, 23, 42, 0.03);
+    --amber-tint: rgba(245, 158, 11, 0.08);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  main { max-width: 860px; margin: 0 auto; padding: 56px 20px 80px; }
+  a { color: var(--primary); }
+  h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; letter-spacing: -0.02em; margin: 8px 0 0; font-weight: 800; }
+  h2 { font-size: 1.5rem; letter-spacing: -0.01em; margin: 0; font-weight: 800; }
+  h3 { font-size: 1.1rem; margin: 0; font-weight: 800; }
+  p { margin: 12px 0 0; }
+  .muted { color: var(--muted); }
+  .small { font-size: 0.9rem; }
+  .eyebrow { margin: 0; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--primary); font-size: 0.95rem; }
+  .bar { width: 96px; height: 4px; border-radius: 4px; background: var(--amber); margin-top: 20px; }
+  section.block { margin-top: 48px; padding-top: 36px; border-top: 1px solid var(--line); }
+  strong { color: var(--fg); }
+
+  .card { border: 1px solid var(--line); background: var(--tint); border-radius: 16px; padding: 24px; }
+  .warn { border: 2px solid var(--amber); background: var(--amber-tint); border-radius: 12px; padding: 18px 20px; margin-top: 16px; }
+  .warn > p:first-child { margin-top: 0; font-weight: 800; }
+
+  form .grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+  @media (min-width: 640px) { form .grid { grid-template-columns: 2fr 1.5fr auto; } }
+  label.field span { display: block; font-size: 0.9rem; font-weight: 600; }
+  input[type=text], select {
+    width: 100%; margin-top: 6px; padding: 10px 12px; font: inherit; color: var(--fg);
+    background: #fff; border: 1px solid var(--line-strong); border-radius: 8px;
+  }
+  input[type=text]:focus, select:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+
+  .btn {
+    display: inline-block; border: 0; border-radius: 999px; padding: 10px 22px; font: inherit; font-size: 0.95rem;
+    font-weight: 600; text-decoration: none; cursor: pointer; background: var(--fg); color: var(--bg);
+  }
+  .btn.primary { background: var(--primary); }
+  .btn.ghost { background: transparent; color: var(--fg); border: 1px solid var(--line-strong); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .progress { height: 8px; border-radius: 8px; background: var(--line); overflow: hidden; margin-top: 12px; }
+  .progress > div { height: 100%; width: 0; background: var(--amber); transition: width 0.3s; }
+
+  .paste { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 24px; border: 1px solid var(--line-strong); background: var(--tint); border-radius: 12px; padding: 14px 16px; }
+  .paste code { background: var(--line); border-radius: 6px; padding: 6px 12px; font-size: 0.95rem; overflow-wrap: anywhere; }
+
+  ol.brokers { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 12px; }
+  ol.brokers li { border: 1px solid var(--line-strong); background: #fff; border-radius: 12px; padding: 18px 20px; transition: opacity 0.2s; }
+  ol.brokers li.done { opacity: 0.55; background: var(--tint); }
+  .brow { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .bname { font-weight: 700; margin: 0; }
+  .pill { display: inline-block; margin-left: 6px; border-radius: 999px; padding: 1px 9px; font-size: 0.75rem; font-weight: 600; vertical-align: 2px; }
+  .pill.sites { background: rgba(245, 158, 11, 0.16); }
+  .pill.level { border: 1px solid var(--line-strong); color: var(--muted); }
+  .pill.broken { background: rgba(245, 158, 11, 0.3); }
+  .note { margin-top: 6px; font-size: 0.92rem; color: var(--muted); }
+  .check { display: flex; align-items: center; gap: 8px; font-size: 0.92rem; color: var(--muted); cursor: pointer; flex-shrink: 0; }
+  .check input { width: 18px; height: 18px; }
+
+  .table-wrap { overflow-x: auto; margin-top: 20px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 560px; }
+  th, td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { border-bottom-color: var(--line-strong); }
+  td { color: var(--muted); }
+  tr.diy td { color: var(--fg); font-weight: 700; background: rgba(245, 158, 11, 0.06); }
+
+  ul.plain { padding-left: 20px; }
+  ul.plain li { margin-top: 10px; color: var(--muted); }
+  footer { margin-top: 48px; font-size: 0.85rem; color: var(--muted); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Free, no email required</p>
+  <h1>Who is publishing your home address right now?</h1>
+  <div class="bar"></div>
+  <p class="muted">People-search sites publish your name, address, phone number, age and relatives, and you never agreed to any of it. This builds your personal check-and-remove list. Eleven opt-outs clear nearly eighty sites, because the industry is far more consolidated than it looks.</p>
+  <p class="muted">A single record on one of these services can hold every address you have lived at going back thirty years, every email address you have used, and every phone number, all cross-linked to your relatives. Not a summary of you. A dossier.</p>
+
+  <!-- Input -->
+  <form id="form" class="card" style="margin-top:40px" autocomplete="off">
+    <div class="grid">
+      <label class="field"><span>Your full name</span>
+        <input type="text" id="name" placeholder="Jane Smith">
+      </label>
+      <label class="field"><span>City <span class="muted" style="display:inline;font-weight:400">(optional)</span></span>
+        <input type="text" id="city" placeholder="Happy Valley">
+      </label>
+      <label class="field"><span>State</span>
+        <select id="state"></select>
+      </label>
+    </div>
+    <button type="submit" id="build" class="btn primary" style="margin-top:20px" disabled>Build my list</button>
+    <p class="small muted">Nothing is sent anywhere. This page runs entirely in your browser. There is no server, and nobody sees what you type.</p>
+  </form>
+
+  <!-- Results -->
+  <div id="results" hidden style="margin-top:40px">
+    <div class="head">
+      <h2>Your list</h2>
+      <p class="small muted" style="margin:0;font-weight:600"><span id="cleared">0</span> of <span id="total">0</span>+ sites cleared</p>
+    </div>
+    <div class="progress" role="progressbar" aria-label="Sites cleared" aria-valuemin="0" id="progress"><div id="progress-fill"></div></div>
+
+    <div class="paste">
+      <span class="small" style="font-weight:600">Paste this into each search box:</span>
+      <code id="search-string"></code>
+      <button type="button" class="btn ghost" id="copy" style="padding:6px 16px">Copy</button>
+    </div>
+
+    <div class="warn">
+      <p>Do not search for yourself on these sites first.</p>
+      <p class="muted">It feels like the obvious first step and it is a trap. On most of these sites the search <em>is</em> the sales funnel. Looking yourself up runs you through a fake progress bar, invents alarming findings about your money and your family, asks for your email to "save your results," and lands you in an account signup. You end up on their mailing list and no closer to being removed.</p>
+      <p class="muted"><strong>Go straight to the opt-out.</strong> Every opt-out flow makes you find your own record as part of the process, so searching first buys you nothing and costs you your email address.</p>
+    </div>
+
+    <div class="warn">
+      <p>A successful opt-out is not the end of the page either.</p>
+      <p class="muted">A few of these sites confirm your removal and then show a second button, something like "Remove My Personal Data From 300+ Other Sites Now." That is a paid service, not part of the free opt-out you just finished. Clicking it hands your name and city to a third party you did not choose. Your removal is already done without it. Skip it.</p>
+    </div>
+
+    <p class="muted" style="margin-top:20px">Work top to bottom. The first few clear the most ground because each one owns a family of sites. The badge on each row is what happened when this list was walked by hand, not a guess from the broker's own copy.</p>
+    <p class="muted"><strong>Opt-outs come in two shapes.</strong> Some finish on the spot and tell you the record is now suppressed. Others only accept the request and then email you a link. Those do nothing until you open the email and click through, and they expire quietly if you do not. <strong>That email can take half an hour to arrive.</strong> Keep working down the list and come back to your inbox at the end. <strong>Do not check a box until you have actually confirmed.</strong> "Your request has been received" is not the same as done.</p>
+    <p class="small muted">If several people share your name, your age is usually the fastest way to tell which listing is you.</p>
+
+    <ol class="brokers" id="brokers"></ol>
+
+    <!-- Oregon only -->
+    <div class="card" id="oregon" hidden style="margin-top:32px;border-color:rgba(245,158,11,0.35);background:rgba(245,158,11,0.06)">
+      <h3>One more, and it is Oregon only</h3>
+      <p class="muted">Oregon runs its own data broker registry, and almost no national guide mentions it. Every registered broker has to publish its own opt-out instructions, and the state displays them.</p>
+      <p class="muted"><strong>This is a business licensing lookup, not a people-search tool.</strong> It opens on a search for individual professionals, like electricians, so a search on your own name will correctly return nothing. Click "Search for a Contractor/Business instead," set Profession or License Type to Data Broker, and leave the name blank to see every company Oregon has on file.</p>
+      <div class="row">
+        <a class="btn" target="_blank" rel="noopener noreferrer" href="https://ordcbs.mylicense.com/Verification/Search.aspx">Search the Oregon registry</a>
+        <a class="btn ghost" target="_blank" rel="noopener noreferrer" href="https://dfr.oregon.gov/business/licensing/data-broker-registry/Pages/index.aspx">About the registry</a>
+      </div>
+    </div>
+
+    <!-- Reminder -->
+    <div class="card" style="margin-top:32px">
+      <h3>Put a reminder in your calendar right now</h3>
+      <p class="muted">This is the step everyone skips, and it decides whether any of the above holds.</p>
+      <p class="muted"><strong>Watch the word these companies use.</strong> When you finish an opt-out, most of them confirm your record is now "suppressed," not deleted. Your profile still exists in their database. They have agreed to stop displaying it. Privacy law in most states permits exactly that.</p>
+      <p class="muted">A suppressed record can come back when their data is rebuilt from public records, or when your details change enough that a new record no longer matches the old one. California requires registered brokers to re-delete enrolled residents <strong>every 45 days</strong>, because one pass does not hold.</p>
+      <p class="muted">Expect a lag before anything visibly changes. BeenVerified quotes 24 hours, Acxiom about two weeks, InfoTracer up to 45 days. If you search yourself tomorrow and still find the record, that is normal.</p>
+      <p class="muted">Set a reminder for six months from today and redo the top six. It takes about fifteen minutes the second time. Six months is not an official number. It is a practical middle ground: often enough to catch rebuilt records, rare enough that it does not feel like a chore.</p>
+      <div class="row">
+        <a class="btn" id="gcal" target="_blank" rel="noopener noreferrer" href="#">Add to Google Calendar</a>
+        <a class="btn ghost" id="ics" download="redo-your-opt-outs.ics" href="#">Download for Apple or Outlook (.ics)</a>
+      </div>
+      <p class="small muted">Nothing is collected. The calendar event is built in your browser, and it contains only the reminder text, never your name.</p>
+    </div>
+  </div>
+
+  <!-- Why do it yourself -->
+  <section class="block">
+    <h2>Why this is free</h2>
+    <p class="muted">Consumer Reports ran the only real test of this: thirty-two volunteers, seven paid removal services, thirteen people-search sites, tracked over four months.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Service</th><th>Profiles removed</th><th>Method</th><th>Cost</th></tr></thead>
+        <tbody>
+          <tr class="diy"><td>Doing it yourself, by hand</td><td>70%, most within the first week</td><td>Manual, this list</td><td>Free</td></tr>
+          <tr><td>Optery</td><td>68% in four months</td><td>Automated, with manual follow-up on brokers that will not accept a script</td><td>$39 to $249 per year, four tiers</td></tr>
+          <tr><td>EasyOptOuts</td><td>65%</td><td>Fully automated</td><td>$19.99 per year, one plan</td></tr>
+          <tr><td>IDX</td><td>40%</td><td>Automated scans and takedown requests</td><td>$139.92 per year, Privacy plan</td></tr>
+          <tr><td>Kanary</td><td>34%</td><td>Automation plus short manual steps you complete yourself</td><td>About $180 per year, or a limited free tier</td></tr>
+          <tr><td>DeleteMe</td><td>27%</td><td>Automated, with a human advisor for cases it cannot clear</td><td>$129 per year, individual plan</td></tr>
+          <tr><td>ReputationDefender</td><td>6%</td><td>Manual, a human team manages your case</td><td>About $1,000 per year and up, quoted after a sales call</td></tr>
+          <tr><td>Confidently</td><td>4%</td><td>Automated</td><td>$120 per year ($10 per month)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">Source: Consumer Reports, <em>Data Defense: Evaluating People-Search Site Removal Services</em>, August 2024. Their own caveat: the sample is small and not statistically significant. Method and cost were checked against each company's own pricing and help pages in September 2026, entry-tier individual plans. Both change often, so confirm before you compare.</p>
+    <p class="muted">An hour of your own time beat every paid subscription in that study. That is why this page exists and has nothing behind a form.</p>
+  </section>
+
+  <section class="block">
+    <h2>What this will not do</h2>
+    <ul class="plain">
+      <li><strong>It will not remove public records.</strong> Your county property deed, voter registration and court filings are public by law. That is the source that keeps refilling the brokers.</li>
+      <li><strong>It will not clear you from Google.</strong> Google's own removal tool hides the link, not the page. The information still exists on the source page.</li>
+      <li><strong>It will not be permanent.</strong> Nothing is. Removal is a habit, not an errand, which is why the reminder step matters more than any single opt-out.</li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>If you run a business from home, read this first</h2>
+    <p class="muted">You want your business easy to find and yourself hard to find. Those pull against each other, and the tools do not know the difference.</p>
+    <p class="muted">Hiding your address on a Google Business Profile can cost you local ranking, and it does nothing anywhere else. The business data aggregators keep publishing your listing, home address included, to everything downstream. That is separate work from the list above, and doing the personal opt-outs first is the right order.</p>
+    <p class="small muted">This page is procedure, not legal advice. It tells you where the forms are and what to expect. For what you are entitled to, talk to a lawyer.</p>
+  </section>
+
+  <section class="block">
+    <h2>Who made this</h2>
+    <p class="muted">I run Spearworks AI, and most of my work is getting small businesses found: Google Business Profiles, local search, and the directories that feed everything else. Making a business easy to find and making a person hard to find are the same skill pointed in opposite directions.</p>
+    <p class="muted">I built this because I kept running into the problem for clients, and every guide I found was stale, incomplete, or quietly selling a subscription. So I worked through it by hand and wrote down what actually happened, including the parts where the published advice was wrong.</p>
+    <p class="muted">There is nothing to buy here. If you run a business and your home address shows up where it should not, or your listings are wrong across the directories, that is the part I do for a living. Otherwise take the list and go.</p>
+    <p><a href="https://spearworksai.com" style="font-weight:600">Nathan Spear, Spearworks AI</a></p>
+  </section>
+
+  <footer>Opt-out flows walked by hand in September 2026. Brokers change their forms without notice. If a link breaks, the broker's privacy policy usually links to the current one.</footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  // The eleven entries are parent companies, not single sites. Opting out of a
+  // parent clears every site it owns. Notes describe what happened when each
+  // flow was walked by hand in September 2026.
+  var BROKERS = [
+    { name: "PeopleConnect", sites: 30, level: "Easy",
+      url: "https://suppression.peopleconnect.us/guided-mode",
+      note: "One form covers Intelius, TruthFinder, Instant Checkmate, US Search and Classmates, plus ZabaSearch and publicrecords.com. Verify with an email already on the record and it suppresses instantly, no confirmation link to wait on. Start here. It is the biggest single win on the list." },
+    { name: "BeenVerified", sites: 13, level: "Some friction",
+      url: "https://www.beenverified.com/app/optout/search",
+      note: "Also clears PeopleLooker, Ownerly, NeighborWho and PeopleSmart. Search, pick your record, submit an email. The confirmation email took about 30 minutes to arrive, then another 24 hours after you click it. Do not assume it failed and resubmit." },
+    { name: "InfoTracer", sites: 13, level: "Slow",
+      url: "https://www.infotracer.com/optout/",
+      note: "Also clears RecordsFinder, StateRecords.org and IDStrong. This page is a hub, not a form. Follow it through to their \"Do Not Sell or Share My Personal Information\" link. The slowest one on the list: they quote 45 days." },
+    { name: "FastPeopleSearch", sites: 10, level: "Some friction",
+      url: "https://www.fastpeoplesearch.com/removal",
+      note: "Same parent runs SearchPeopleFree, USPhonebook and CyberBackgroundChecks. Enter your email and name, then they email a link to the real form, which expires in 24 hours. They quote 3 days. Skip the paid \"Remove My Data From 300+ Other Sites\" button on the success page. You are already done." },
+    { name: "Spokeo", sites: 6, level: "Broken",
+      url: "https://www.spokeo.com/optout",
+      note: "Also clears ThatsThem and AnyWho. The form takes your profile URL and email and shows no confirmation either way. The verify link in the email loops back to the same blank form. Submit it once and move on. Do not chase this one." },
+    { name: "Whitepages", sites: 1, level: "Some friction",
+      url: "https://www.whitepages.com/suppression-requests",
+      note: "One of two brokers where you look yourself up first: free search, then copy your profile URL from the address bar. Confirmation is by an automated phone call that reads you a code. Accepted immediately, up to 24 hours to clear." },
+    { name: "TruePeopleSearch", sites: 1, level: "Easy",
+      url: "https://www.truepeoplesearch.com/removal",
+      note: "One-step form, no email link. Fill it out and submit. Quotes 3 days or less. Same paid upsell button on the success page. Skip it here too." },
+    { name: "PeopleFinders", sites: 1, level: "Some friction",
+      url: "https://www.peoplefinders.com/opt-out",
+      note: "Submitting gives you a tracking ID, but nothing happens until you click the confirmation email. Clears 30 to 60 minutes after that." },
+    { name: "MyLife", sites: 1, level: "Some friction",
+      url: "https://www.mylife.com/privacyrequest",
+      note: "The address most guides publish returns a 404. This is the working form, linked from their own privacy policy. Do not search your name on the MyLife homepage, which runs a fake report funnel. Name, state, city, zip and birth year are enough. The profile URL field is optional." },
+    { name: "Radaris", sites: 1, level: "Easy",
+      url: "https://radaris.com/control-privacy",
+      note: "Not in any state registry, so no automated service reaches it. Do it by hand. Their privacy center calls this \"Remove My Info.\" After you submit, they email a tracking ID and confirmation code. Paste both into the confirmation page to finish." },
+    { name: "Acxiom", sites: 1, level: "Slow",
+      url: "https://www.acxiom.com/optout/",
+      note: "A wholesaler with no public search that feeds many of the others. Do not skip it. You get a link to click, then a reference number. Keep it for any follow-up. About two weeks to process, and it does not claw back data already sold." }
+  ];
+
+  var STATES = ["AK","AL","AR","AZ","CA","CO","CT","DC","DE","FL","GA","HI","IA","ID","IL","IN","KS","KY","LA","MA","MD","ME","MI","MN","MO","MS","MT","NC","ND","NE","NH","NJ","NM","NV","NY","OH","OK","OR","PA","RI","SC","SD","TN","TX","UT","VA","VT","WA","WI","WV","WY"];
+  var DEFAULT_STATE = "OR";
+
+  var REMINDER_TITLE = "Redo your people-search opt-outs";
+  var REMINDER_DETAILS = "Records get rebuilt from public data over time. Redo the top brokers. It takes about fifteen minutes the second time.";
+
+  var $ = function (id) { return document.getElementById(id); };
+  var nameEl = $("name"), cityEl = $("city"), stateEl = $("state");
+  var done = {};
+  var total = BROKERS.reduce(function (n, b) { return n + b.sites; }, 0);
+
+  STATES.forEach(function (s) {
+    var o = document.createElement("option");
+    o.value = o.textContent = s;
+    if (s === DEFAULT_STATE) o.selected = true;
+    stateEl.appendChild(o);
+  });
+
+  function searchString() {
+    var where = [cityEl.value.trim(), stateEl.value].filter(Boolean).join(", ");
+    var n = nameEl.value.trim();
+    return where ? n + ", " + where : n;
+  }
+
+  function renderBrokers() {
+    var list = $("brokers");
+    list.textContent = "";
+    BROKERS.forEach(function (b, i) {
+      var li = document.createElement("li");
+      var row = document.createElement("div"); row.className = "brow";
+      var left = document.createElement("div"); left.style.minWidth = "0";
+      var title = document.createElement("p"); title.className = "bname";
+      var num = document.createElement("span"); num.className = "muted"; num.textContent = (i + 1) + ". ";
+      title.appendChild(num);
+      title.appendChild(document.createTextNode(b.name));
+      if (b.sites > 1) {
+        var p1 = document.createElement("span"); p1.className = "pill sites"; p1.textContent = "clears " + b.sites + " sites";
+        title.appendChild(p1);
+      }
+      var p2 = document.createElement("span");
+      p2.className = "pill " + (b.level === "Broken" ? "broken" : "level");
+      p2.textContent = b.level;
+      title.appendChild(p2);
+      var note = document.createElement("p"); note.className = "note"; note.textContent = b.note;
+      left.appendChild(title); left.appendChild(note);
+
+      var label = document.createElement("label"); label.className = "check";
+      var cb = document.createElement("input"); cb.type = "checkbox";
+      cb.setAttribute("aria-label", "Done with " + b.name);
+      cb.addEventListener("change", function () {
+        done[b.name] = cb.checked;
+        li.classList.toggle("done", cb.checked);
+        updateProgress();
+      });
+      label.appendChild(cb); label.appendChild(document.createTextNode("Done"));
+      row.appendChild(left); row.appendChild(label);
+
+      var a = document.createElement("a");
+      a.className = "btn"; a.href = b.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+      a.style.marginTop = "14px";
+      a.textContent = "Opt out of " + b.name;
+
+      li.appendChild(row); li.appendChild(a);
+      list.appendChild(li);
+    });
+  }
+
+  function updateProgress() {
+    var cleared = BROKERS.reduce(function (n, b) { return done[b.name] ? n + b.sites : n; }, 0);
+    $("cleared").textContent = cleared;
+    $("progress-fill").style.width = (cleared / total * 100) + "%";
+    $("progress").setAttribute("aria-valuenow", cleared);
+  }
+
+  // Calendar reminder, six months out, repeating every six months.
+  function ymd(d) {
+    return d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+  }
+  function icsEscape(s) { return s.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,"); }
+  function setReminderLinks() {
+    var start = new Date(); start.setMonth(start.getMonth() + 6);
+    var end = new Date(start); end.setDate(end.getDate() + 1);
+    var rrule = "RRULE:FREQ=MONTHLY;INTERVAL=6";
+    var q = new URLSearchParams({ action: "TEMPLATE", text: REMINDER_TITLE, dates: ymd(start) + "/" + ymd(end), details: REMINDER_DETAILS, recur: rrule });
+    $("gcal").href = "https://calendar.google.com/calendar/render?" + q.toString();
+    var stamp = new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+    var ics = [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Spearworks AI//Check Yourself//EN",
+      "BEGIN:VEVENT",
+      "UID:checkyourself-" + Date.now() + "@spearworksai.com",
+      "DTSTAMP:" + stamp,
+      "DTSTART;VALUE=DATE:" + ymd(start),
+      "DTEND;VALUE=DATE:" + ymd(end),
+      rrule,
+      "SUMMARY:" + icsEscape(REMINDER_TITLE),
+      "DESCRIPTION:" + icsEscape(REMINDER_DETAILS),
+      "END:VEVENT", "END:VCALENDAR"
+    ].join("\r\n");
+    $("ics").href = "data:text/calendar;charset=utf-8," + encodeURIComponent(ics);
+  }
+
+  function refresh() {
+    $("search-string").textContent = searchString();
+    $("oregon").hidden = stateEl.value !== "OR";
+  }
+
+  nameEl.addEventListener("input", function () {
+    $("build").disabled = !nameEl.value.trim();
+    refresh();
+  });
+  cityEl.addEventListener("input", refresh);
+  stateEl.addEventListener("change", refresh);
+
+  $("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!nameEl.value.trim()) return;
+    refresh();
+    $("results").hidden = false;
+    $("results").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  // Copy, with a fallback for browsers that block the clipboard API on local files.
+  $("copy").addEventListener("click", function () {
+    var text = searchString(), btn = this;
+    function ok() { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy"; }, 1500); }
+    function fallback() {
+      var t = document.createElement("textarea");
+      t.value = text; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select();
+      try { if (document.execCommand("copy")) ok(); } catch (err) {}
+      document.body.removeChild(t);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(ok, fallback);
+    } else {
+      fallback();
+    }
+  });
+
+  $("total").textContent = total;
+  $("progress").setAttribute("aria-valuemax", total);
+  renderBrokers();
+  updateProgress();
+  setReminderLinks();
+})();
+</script>
+</body>
+</html>
